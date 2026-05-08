@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematika 30 Kunlik Test</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600&display=swap');
+
+  :root {
+    --bg: #0d0f1a;
+    --surface: #141728;
+    --card: #1a1f38;
+    --accent: #f0a500;
+    --accent2: #e05c2a;
+    --text: #e8eaf0;
+    --muted: #7a7f9a;
+    --correct: #27ae60;
+    --wrong: #e74c3c;
+    --border: #2a2f50;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    min-height: 100vh;
+    background-image: radial-gradient(ellipse at 20% 20%, rgba(240,165,0,0.06) 0%, transparent 60%),
+                      radial-gradient(ellipse at 80% 80%, rgba(224,92,42,0.05) 0%, transparent 60%);
+  }
+
+  header {
+    background: linear-gradient(135deg, #1a1f38, #0d0f1a);
+    border-bottom: 2px solid var(--accent);
+    padding: 20px 24px;
+    text-align: center;
+    position: sticky; top:0; z-index:100;
+    box-shadow: 0 4px 30px rgba(240,165,0,0.15);
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+
+  header p { color: var(--muted); font-size:0.85rem; margin-top:4px; }
+
+  .progress-bar-wrap {
+    background: var(--border);
+    height: 6px;
+    border-radius: 3px;
+    margin: 12px 0 0;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+
+  .container { max-width: 780px; margin: 0 auto; padding: 20px 16px 60px; }
+
+  /* Day selector */
+  .day-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  @media(max-width:480px){ .day-grid { grid-template-columns: repeat(5,1fr); } }
+
+  .day-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 4px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size:0.78rem;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight:600;
+    transition: all 0.2s;
+    text-align:center;
+  }
+  .day-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .day-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
+  .day-btn.completed { border-color: var(--correct); color: var(--correct); }
+
+  /* Day header */
+  .day-header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+  .day-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size:1.3rem;
+    color: var(--accent);
+  }
+  .day-header .topics {
+    display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;
+  }
+  .topic-tag {
+    background: rgba(240,165,0,0.12);
+    border: 1px solid rgba(240,165,0,0.3);
+    color: var(--accent);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size:0.78rem;
+    font-weight:600;
+  }
+
+  /* Question card */
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.4s ease forwards;
+    opacity:0;
+    transform: translateY(16px);
+  }
+  .question-card:nth-child(1){ animation-delay:0.05s }
+  .question-card:nth-child(2){ animation-delay:0.15s }
+  .question-card:nth-child(3){ animation-delay:0.25s }
+  .question-card:nth-child(4){ animation-delay:0.35s }
+  .question-card:nth-child(5){ animation-delay:0.45s }
+  .question-card:nth-child(6){ animation-delay:0.55s }
+  .question-card:nth-child(7){ animation-delay:0.65s }
+  .question-card:nth-child(8){ animation-delay:0.75s }
+  .question-card:nth-child(9){ animation-delay:0.85s }
+  .question-card:nth-child(10){ animation-delay:0.95s }
+
+  @keyframes fadeUp {
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  .q-num {
+    font-size:0.75rem;
+    color: var(--accent2);
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .q-text {
+    font-size:1rem;
+    color: var(--text);
+    line-height:1.6;
+    margin-bottom:14px;
+    font-weight:400;
+  }
+  .options { display:flex; flex-direction:column; gap:8px; }
+  .option-btn {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    padding: 11px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align:left;
+    font-size:0.9rem;
+    font-family: 'Source Sans 3', sans-serif;
+    transition: all 0.2s;
+    display:flex; align-items:center; gap:10px;
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); background: rgba(240,165,0,0.07); }
+  .option-btn.correct { border-color: var(--correct); background: rgba(39,174,96,0.12); color: var(--correct); }
+  .option-btn.wrong { border-color: var(--wrong); background: rgba(231,76,60,0.12); color: var(--wrong); }
+  .option-btn:disabled { cursor:default; }
+
+  .opt-letter {
+    width:26px; height:26px;
+    border-radius:50%;
+    background: var(--border);
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.8rem; font-weight:700;
+    flex-shrink:0;
+    transition: background 0.2s;
+  }
+  .option-btn.correct .opt-letter { background: var(--correct); color:#fff; }
+  .option-btn.wrong .opt-letter { background: var(--wrong); color:#fff; }
+
+  .explanation {
+    margin-top:12px;
+    padding:10px 14px;
+    background: rgba(240,165,0,0.08);
+    border-left:3px solid var(--accent);
+    border-radius:0 8px 8px 0;
+    font-size:0.85rem;
+    color: var(--muted);
+    display:none;
+  }
+  .explanation.show { display:block; }
+
+  /* Score bar */
+  .score-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:12px;
+  }
+  .score-info { font-size:0.9rem; color:var(--muted); }
+  .score-info span { color: var(--accent); font-weight:700; font-size:1.1rem; }
+  .check-btn {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #000;
+    border: none;
+    padding: 10px 28px;
+    border-radius: 8px;
+    font-weight:700;
+    font-size:0.95rem;
+    cursor:pointer;
+    font-family: 'Source Sans 3', sans-serif;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .check-btn:hover { opacity:0.9; transform:scale(1.02); }
+  .check-btn:disabled { opacity:0.4; cursor:default; transform:none; }
+
+  /* Result */
+  .result-box {
+    background: var(--card);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 24px;
+    text-align:center;
+    margin-top:20px;
+    display:none;
+  }
+  .result-box.show { display:block; }
+  .result-box h3 { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--accent); margin-bottom:8px; }
+  .result-score { font-size:2.5rem; font-weight:700; color:var(--accent); }
+  .result-box p { color:var(--muted); margin-top:8px; }
+
+  .nav-btns {
+    display:flex; gap:12px; margin-top:16px; justify-content:center;
+    flex-wrap:wrap;
+  }
+  .nav-btn {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    padding: 10px 24px;
+    border-radius:8px;
+    cursor:pointer;
+    font-family:'Source Sans 3',sans-serif;
+    font-weight:600;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .nav-btn.primary { background:var(--accent); color:#000; border-color:var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📐 Matematika — 30 Kunlik Test</h1>
+  <p>Har kuni 10 ta savol • 3 mavzu • 309 sahifalik kitob asosida</p>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="mainProgress" style="width:0%"></div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="day-grid" id="dayGrid"></div>
+  <div id="testArea"></div>
+</div>
+
+<script>
+// ===================== 30 KUNLIK TEST MA'LUMOTLARI =====================
+const days = [
+  // KUN 1
+  { day:1, topics:["Natural va butun sonlar","Kasrlar","Algebraik ifodalar"],
+    questions:[
+      {q:"Natural sonlar qatorida 1 dan 100 gacha bo'lgan juft sonlar soni nechta?",
+       opts:["A) 49","B) 50","C) 51","D) 48"], ans:1,
+       exp:"1 dan 100 gacha juft sonlar: 2,4,6,...,100 — bu 50 ta son."},
+      {q:"(-5) + (-3) = ?",
+       opts:["A) 8","B) -8","C) -2","D) 2"], ans:1,
+       exp:"Manfiy sonlarni qo'shganda: (-5)+(-3) = -(5+3) = -8"},
+      {q:"Qaysi son natural son hisoblanmaydi?",
+       opts:["A) 1","B) 100","C) 0","D) 7"], ans:2,
+       exp:"Nol (0) natural son emas, u butun sonlar to'plamiga kiradi."},
+      {q:"3/4 + 1/4 = ?",
+       opts:["A) 4/8","B) 3/16","C) 1","D) 2/4"], ans:2,
+       exp:"3/4 + 1/4 = 4/4 = 1. Mahrajlar teng bo'lsa, suratlar qo'shiladi."},
+      {q:"2/3 × 3/4 = ?",
+       opts:["A) 1/2","B) 5/7","C) 6/12","D) 2/4"], ans:0,
+       exp:"2/3 × 3/4 = (2×3)/(3×4) = 6/12 = 1/2"},
+      {q:"(a + b)² = ?",
+       opts:["A) a² + b²","B) a² + 2ab + b²","C) a² - 2ab + b²","D) 2a + 2b"], ans:1,
+       exp:"Kvadrat ikki hadning yig'indisi: (a+b)² = a² + 2ab + b²"},
+      {q:"Ko'paytirish formulasi: a² - b² = ?",
+       opts:["A) (a-b)²","B) (a+b)(a-b)","C) (a-b)(a-b)","D) a(a-b)"], ans:1,
+       exp:"Kvadratlar ayirmasi: a² - b² = (a+b)(a-b)"},
+      {q:"0,25 kasr sonni oddiy kasrga aylantiring:",
+       opts:["A) 2/5","B) 25/10","C) 1/4","D) 1/5"], ans:2,
+       exp:"0,25 = 25/100 = 1/4"},
+      {q:"|-7| = ?",
+       opts:["A) -7","B) 7","C) 1/7","D) 0"], ans:1,
+       exp:"Modul musbat qiymat beradi: |-7| = 7"},
+      {q:"Ko'phad: 3x² + 6x = ?",
+       opts:["A) 3x(x+2)","B) 3(x²+2)","C) x(3x+6)","D) 3x²+6x"], ans:0,
+       exp:"Umumiy ko'paytuvchi 3x ni olsak: 3x² + 6x = 3x(x+2)"}
+    ]
+  },
+  // KUN 2
+  { day:2, topics:["Ildizlar","Tenglamalar","Tengsizliklar"],
+    questions:[
+      {q:"√144 = ?",
+       opts:["A) 11","B) 12","C) 13","D) 14"], ans:1,
+       exp:"12 × 12 = 144, shuning uchun √144 = 12"},
+      {q:"2x + 5 = 13 tenglamani yeching:",
+       opts:["A) x = 3","B) x = 4","C) x = 9","D) x = 6"], ans:1,
+       exp:"2x = 13-5 = 8, x = 8/2 = 4"},
+      {q:"x - 3 > 7 tengsizlikni yeching:",
+       opts:["A) x > 4","B) x > 10","C) x < 10","D) x > 3"], ans:1,
+       exp:"x > 7+3, x > 10"},
+      {q:"√(16 × 25) = ?",
+       opts:["A) 18","B) 19","C) 20","D) 21"], ans:2,
+       exp:"√(16×25) = √16 × √25 = 4 × 5 = 20"},
+      {q:"3x - 2 = x + 8 tenglamani yeching:",
+       opts:["A) x = 4","B) x = 5","C) x = 3","D) x = 6"], ans:1,
+       exp:"3x - x = 8+2, 2x = 10, x = 5"},
+      {q:"∛27 = ?",
+       opts:["A) 2","B) 3","C) 4","D) 9"], ans:1,
+       exp:"3³ = 27, shuning uchun ∛27 = 3"},
+      {q:"2x + 3 ≤ 11 tengsizlikni yeching:",
+       opts:["A) x ≤ 3","B) x ≤ 4","C) x ≤ 5","D) x ≤ 7"], ans:1,
+       exp:"2x ≤ 11-3 = 8, x ≤ 4"},
+      {q:"√50 = ?",
+       opts:["A) 5√2","B) 10√2","C) 25√2","D) 2√5"], ans:0,
+       exp:"√50 = √(25×2) = 5√2"},
+      {q:"Chiziqli tenglama: ax + b = 0 da x = ?",
+       opts:["A) x = b/a","B) x = a/b","C) x = -b/a","D) x = -a/b"], ans:2,
+       exp:"ax = -b, x = -b/a (a≠0)"},
+      {q:"|x| < 5 tengsizlikning yechimi:",
+       opts:["A) x > -5","B) -5 < x < 5","C) x < 5","D) x > 5"], ans:1,
+       exp:"Modul tengsizligi: |x| < 5 => -5 < x < 5"}
+    ]
+  },
+  // KUN 3
+  { day:3, topics:["Tenglamalar sistemasi","Kvadrat tenglamalar","Progressiyalar"],
+    questions:[
+      {q:"x + y = 5 va x - y = 1 sistemani yeching:",
+       opts:["A) x=2,y=3","B) x=3,y=2","C) x=4,y=1","D) x=1,y=4"], ans:1,
+       exp:"Qo'shganda: 2x=6, x=3. Ayirganda y=2."},
+      {q:"x² - 5x + 6 = 0 tenglamaning ildizlari:",
+       opts:["A) x=1; x=6","B) x=2; x=3","C) x=-2; x=-3","D) x=0; x=5"], ans:1,
+       exp:"(x-2)(x-3)=0, x=2 yoki x=3"},
+      {q:"Arifmetik progressiyada a₁=2, d=3 bo'lsa, a₅=?",
+       opts:["A) 12","B) 14","C) 15","D) 17"], ans:1,
+       exp:"aₙ = a₁ + (n-1)d = 2 + 4×3 = 14"},
+      {q:"Kvadrat tenglamada diskriminant D=b²-4ac. D<0 bo'lsa:",
+       opts:["A) 2 ta haqiqiy ildiz","B) 1 ta ildiz","C) Haqiqiy ildiz yo'q","D) Cheksiz ildiz"], ans:2,
+       exp:"D<0 bo'lsa, kvadrat tenglamaning haqiqiy ildizlari yo'q."},
+      {q:"Geometrik progressiyada b₁=2, q=3 bo'lsa, b₄=?",
+       opts:["A) 48","B) 54","C) 16","D) 162"], ans:1,
+       exp:"bₙ = b₁ × qⁿ⁻¹ = 2 × 3³ = 2 × 27 = 54"},
+      {q:"2x² - 8 = 0 tenglamani yeching:",
+       opts:["A) x = ±2","B) x = ±4","C) x = 2","D) x = ±√8"], ans:0,
+       exp:"x² = 4, x = ±2"},
+      {q:"Sistemani yeching: 2x + y = 7; x + 2y = 5",
+       opts:["A) x=2,y=3","B) x=3,y=1","C) x=1,y=5","D) x=4,y=-1"], ans:1,
+       exp:"Birinchi tenglamadan y=7-2x, ikkinchisiga qo'yamiz: x+2(7-2x)=5, x=3, y=1"},
+      {q:"Arifmetik progressiyaning birinchi 10 hadining yig'indisi (a₁=1, d=2):",
+       opts:["A) 90","B) 100","C) 110","D) 80"], ans:1,
+       exp:"Sₙ=n/2×(2a₁+(n-1)d)=10/2×(2+18)=5×20=100"},
+      {q:"x² + 4x + 4 = 0 tenglamaning ildizi:",
+       opts:["A) x = 4","B) x = -4","C) x = -2","D) x = 2"], ans:2,
+       exp:"(x+2)² = 0, x = -2 (ikki karra ildiz)"},
+      {q:"Geometrik progressiya n-hadi formulasi:",
+       opts:["A) bₙ = b₁ + (n-1)q","B) bₙ = b₁ × qⁿ⁻¹","C) bₙ = b₁ × n","D) bₙ = b₁/qⁿ"], ans:1,
+       exp:"Geometrik progressiya n-hadi: bₙ = b₁ × qⁿ⁻¹"}
+    ]
+  },
+  // KUN 4
+  { day:4, topics:["Funksiyalar","Chiziqli funksiya","Kvadrat funksiya"],
+    questions:[
+      {q:"y = 2x + 3 funksiyasida x=2 bo'lganda y=?",
+       opts:["A) 5","B) 6","C) 7","D) 8"], ans:2,
+       exp:"y = 2×2 + 3 = 4 + 3 = 7"},
+      {q:"Chiziqli funksiya y=kx+b da b=0 bo'lsa, grafik qayerdan o'tadi?",
+       opts:["A) (0,b) dan","B) Koordinatalar boshidan","C) (1,0) dan","D) (0,1) dan"], ans:1,
+       exp:"y=kx, b=0 bo'lganda grafik koordinatalar boshidan (0,0) o'tadi."},
+      {q:"y = x² parabolasining tepa nuqtasi qayerda?",
+       opts:["A) (1,1)","B) (0,0)","C) (0,1)","D) (1,0)"], ans:1,
+       exp:"y=x² parabolasi tepa nuqtasi (0,0) — koordinatalar boshi."},
+      {q:"f(x) = x² - 4 funksiyasida f(0) = ?",
+       opts:["A) 0","B) 4","C) -4","D) 2"], ans:2,
+       exp:"f(0) = 0² - 4 = -4"},
+      {q:"y = 3x - 6 funksiyasi x o'qini qayerda kesadi?",
+       opts:["A) x=1","B) x=2","C) x=3","D) x=6"], ans:1,
+       exp:"y=0 qo'yamiz: 3x-6=0, x=2"},
+      {q:"y = -x² parabola qaysi tomonga ochiladi?",
+       opts:["A) Yuqoriga","B) Pastga","C) O'ngga","D) Chapga"], ans:1,
+       exp:"a<0 (bu yerda a=-1) bo'lganda parabola pastga ochiladi."},
+      {q:"f(x) = 2x + 1 funksiyasining qiymatlar to'plami:",
+       opts:["A) [1; +∞)","B) (-∞; +∞)","C) [0; +∞)","D) (0; +∞)"], ans:1,
+       exp:"Chiziqli funksiya barcha haqiqiy qiymatlarni qabul qiladi: (-∞; +∞)"},
+      {q:"y = x² + 2x + 1 parabola tepa nuqtasi:",
+       opts:["A) (1,0)","B) (-1,0)","C) (0,1)","D) (2,1)"], ans:1,
+       exp:"y=(x+1)², tepa nuqta (-1, 0)"},
+      {q:"Funksiya ta'rifi: y=f(x) da har bir x qiymatiga nechta y mos keladi?",
+       opts:["A) Hech birta","B) Bitta","C) Ikkita","D) Ko'plab"], ans:1,
+       exp:"Funksiyada har bir x qiymatiga faqat bitta y qiymati mos keladi."},
+      {q:"y = |x| funksiyasida f(-3) = ?",
+       opts:["A) -3","B) 3","C) 9","D) -9"], ans:1,
+       exp:"Modul funksiyasi: f(-3) = |-3| = 3"}
+    ]
+  },
+  // KUN 5
+  { day:5, topics:["Ko'rsatkichli va logarifmik funksiyalar","Trigonometriya asoslari"],
+    questions:[
+      {q:"log₂(8) = ?",
+       opts:["A) 2","B) 3","C) 4","D) 1"], ans:1,
+       exp:"2³ = 8, shuning uchun log₂(8) = 3"},
+      {q:"sin(0°) = ?",
+       opts:["A) 1","B) 0","C) -1","D) √2/2"], ans:1,
+       exp:"sin(0°) = 0"},
+      {q:"cos(90°) = ?",
+       opts:["A) 1","B) √2/2","C) 0","D) -1"], ans:2,
+       exp:"cos(90°) = 0"},
+      {q:"2³ = ?",
+       opts:["A) 6","B) 5","C) 8","D) 9"], ans:2,
+       exp:"2³ = 2×2×2 = 8"},
+      {q:"log₁₀(100) = ?",
+       opts:["A) 1","B) 3","C) 2","D) 10"], ans:2,
+       exp:"10² = 100, shuning uchun log₁₀(100) = 2"},
+      {q:"sin(30°) = ?",
+       opts:["A) √3/2","B) 1/2","C) √2/2","D) 1"], ans:1,
+       exp:"sin(30°) = 1/2 — yodlash kerak bo'lgan asosiy qiymat."},
+      {q:"cos(60°) = ?",
+       opts:["A) √3/2","B) √2/2","C) 1/2","D) 1"], ans:2,
+       exp:"cos(60°) = 1/2"},
+      {q:"a⁰ = ? (a≠0)",
+       opts:["A) 0","B) a","C) 1","D) -1"], ans:2,
+       exp:"Har qanday noldan farqli son nol darajasi 1 ga teng."},
+      {q:"sin²α + cos²α = ?",
+       opts:["A) 0","B) 2","C) sinα","D) 1"], ans:3,
+       exp:"Asosiy trigonometrik ayniyat: sin²α + cos²α = 1"},
+      {q:"tg(45°) = ?",
+       opts:["A) 0","B) √3","C) 1","D) 1/√3"], ans:2,
+       exp:"tg(45°) = sin45°/cos45° = (√2/2)/(√2/2) = 1"}
+    ]
+  },
+  // KUN 6
+  { day:6, topics:["Trigonometrik tenglamalar","Keltirish formulalari","Qo'shish formulalari"],
+    questions:[
+      {q:"sin(x) = 0 ning umumiy yechimi:",
+       opts:["A) x = πn","B) x = π/2 + πn","C) x = 2πn","D) x = π/4 + πn"], ans:0,
+       exp:"sinx = 0 bo'lganda x = πn, bu yerda n — butun son."},
+      {q:"cos(180° - α) = ?",
+       opts:["A) cosα","B) sinα","C) -cosα","D) -sinα"], ans:2,
+       exp:"Keltirish formulasi: cos(180°-α) = -cosα"},
+      {q:"sin(α+β) = ?",
+       opts:["A) sinα+sinβ","B) sinα·cosβ+cosα·sinβ","C) sinα·sinβ","D) cosα·cosβ"], ans:1,
+       exp:"Qo'shish formulasi: sin(α+β) = sinα·cosβ + cosα·sinβ"},
+      {q:"cos(x) = 1 ning yechimi:",
+       opts:["A) x = πn","B) x = 2πn","C) x = π/2+2πn","D) x = π+2πn"], ans:1,
+       exp:"cosx = 1 bo'lganda x = 2πn"},
+      {q:"sin(90° + α) = ?",
+       opts:["A) sinα","B) -sinα","C) cosα","D) -cosα"], ans:2,
+       exp:"Keltirish formulasi: sin(90°+α) = cosα"},
+      {q:"cos(2α) = ?",
+       opts:["A) 2sinα·cosα","B) cos²α - sin²α","C) 2cos²α","D) 1-2sin²α"], ans:1,
+       exp:"Ikkilangan burchak formulasi: cos(2α) = cos²α - sin²α"},
+      {q:"sin(2α) = ?",
+       opts:["A) sin²α + cos²α","B) 2sinα·cosα","C) cos²α - sin²α","D) 2sin²α"], ans:1,
+       exp:"sin(2α) = 2sinα·cosα — ikkilangan burchak formulasi."},
+      {q:"tg(α+β) = ?",
+       opts:["A) tgα+tgβ","B) (tgα+tgβ)/(1-tgα·tgβ)","C) tgα·tgβ","D) (tgα-tgβ)/(1+tgα·tgβ)"], ans:1,
+       exp:"tg(α+β) = (tgα+tgβ)/(1-tgα·tgβ)"},
+      {q:"cos(π - α) = ?",
+       opts:["A) cosα","B) sinα","C) -sinα","D) -cosα"], ans:3,
+       exp:"Keltirish formulasi: cos(π-α) = -cosα"},
+      {q:"sin(-α) = ?",
+       opts:["A) sinα","B) -sinα","C) cosα","D) -cosα"], ans:1,
+       exp:"Sinus toq funksiya: sin(-α) = -sinα"}
+    ]
+  },
+  // KUN 7
+  { day:7, topics:["Hosila","Hosila qoidalari","Funksiyaning o'sishi"],
+    questions:[
+      {q:"f(x) = x³ funksiyasining hosilasi:",
+       opts:["A) 3x","B) x²","C) 3x²","D) 2x³"], ans:2,
+       exp:"(xⁿ)' = n·xⁿ⁻¹, shuning uchun (x³)' = 3x²"},
+      {q:"f(x) = 5 (doimiy) ning hosilasi:",
+       opts:["A) 5","B) 1","C) 0","D) 5x"], ans:2,
+       exp:"Doimiy funksiyaning hosilasi nolga teng: (C)' = 0"},
+      {q:"f(x) = x² + 3x - 2 ning hosilasi:",
+       opts:["A) x + 3","B) 2x - 3","C) 2x + 3","D) x² + 3"], ans:2,
+       exp:"f'(x) = 2x + 3"},
+      {q:"(u·v)' = ?",
+       opts:["A) u'·v'","B) u'·v + u·v'","C) u/v","D) u'+v'"], ans:1,
+       exp:"Ko'paytma hosilasi: (u·v)' = u'·v + u·v'"},
+      {q:"f(x) = sin(x) ning hosilasi:",
+       opts:["A) -sin(x)","B) cos(x)","C) -cos(x)","D) tg(x)"], ans:1,
+       exp:"(sinx)' = cosx"},
+      {q:"f(x) = eˣ ning hosilasi:",
+       opts:["A) eˣ⁻¹","B) x·eˣ","C) eˣ","D) 1/eˣ"], ans:2,
+       exp:"Eksponenta hosilasi o'zi: (eˣ)' = eˣ"},
+      {q:"f'(x) > 0 bo'lgan oraliqda funksiya:",
+       opts:["A) Kamayadi","B) O'zgarmas","C) O'sadi","D) Ekstremumga ega"], ans:2,
+       exp:"Hosila musbat bo'lsa, funksiya o'sadi."},
+      {q:"f(x) = ln(x) ning hosilasi:",
+       opts:["A) 1/x","B) ln(x)","C) x·ln(x)","D) e/x"], ans:0,
+       exp:"(ln x)' = 1/x"},
+      {q:"f(x) = cos(x) ning hosilasi:",
+       opts:["A) sin(x)","B) tg(x)","C) -sin(x)","D) -cos(x)"], ans:2,
+       exp:"(cosx)' = -sinx"},
+      {q:"Funksiya ekstremumida f'(x) = ?",
+       opts:["A) 1","B) -1","C) 0","D) ∞"], ans:2,
+       exp:"Ekstremum nuqtasida hosila nolga teng: f'(x₀) = 0"}
+    ]
+  },
+  // KUN 8
+  { day:8, topics:["Integral","Aniq integral","Boshlang'ich funksiya"],
+    questions:[
+      {q:"∫x² dx = ?",
+       opts:["A) 2x","B) x³/3 + C","C) x³ + C","D) 3x³"], ans:1,
+       exp:"∫xⁿdx = xⁿ⁺¹/(n+1) + C, shuning uchun ∫x²dx = x³/3 + C"},
+      {q:"∫1 dx = ?",
+       opts:["A) 0","B) 1","C) x + C","D) x²/2"], ans:2,
+       exp:"∫1dx = ∫dx = x + C"},
+      {q:"∫sin(x) dx = ?",
+       opts:["A) cos(x)+C","B) -cos(x)+C","C) sin(x)+C","D) -sin(x)+C"], ans:1,
+       exp:"∫sinx dx = -cosx + C"},
+      {q:"Aniq integral ∫₀² x dx = ?",
+       opts:["A) 2","B) 4","C) 1","D) 3"], ans:0,
+       exp:"[x²/2]₀² = 4/2 - 0 = 2"},
+      {q:"∫eˣ dx = ?",
+       opts:["A) eˣ⁻¹+C","B) x·eˣ+C","C) eˣ+C","D) 1/eˣ+C"], ans:2,
+       exp:"∫eˣdx = eˣ + C"},
+      {q:"∫cos(x) dx = ?",
+       opts:["A) -sin(x)+C","B) sin(x)+C","C) cos(x)+C","D) tg(x)+C"], ans:1,
+       exp:"∫cosx dx = sinx + C"},
+      {q:"Aniq integral ∫₁³ 2x dx = ?",
+       opts:["A) 6","B) 8","C) 9","D) 12"], ans:1,
+       exp:"[x²]₁³ = 9 - 1 = 8"},
+      {q:"Boshlang'ich funksiya F(x) uchun F'(x) = ?",
+       opts:["A) 0","B) F(x)","C) f(x)","D) 1/f(x)"], ans:2,
+       exp:"Boshlang'ich funksiya ta'rifi: F'(x) = f(x)"},
+      {q:"∫(2x + 3) dx = ?",
+       opts:["A) 2x²+3x+C","B) x²+3x+C","C) 2+3x+C","D) x+3+C"], ans:1,
+       exp:"∫(2x+3)dx = x² + 3x + C"},
+      {q:"Egri chiziqli trapetsiya yuzi formulasi:",
+       opts:["A) S = f(b)-f(a)","B) S = ∫ₐᵇf(x)dx","C) S = F'(x)","D) S = b-a"], ans:1,
+       exp:"Egri chiziqli trapetsiya yuzi: S = ∫ₐᵇf(x)dx"}
+    ]
+  },
+  // KUN 9
+  { day:9, topics:["Burchaklar. Masofalar","Parallel to'g'ri chiziqlar","Uchburchaklar"],
+    questions:[
+      {q:"To'g'ri burchak necha gradus?",
+       opts:["A) 45°","B) 60°","C) 90°","D) 180°"], ans:2,
+       exp:"To'g'ri burchak = 90°"},
+      {q:"Ikkita parallel to'g'ri chiziqni kesuvchi ko'ndalang kesuvchi hosil qilgan almashma ichki burchaklar:",
+       opts:["A) Qo'shiluvchi","B) Teng","C) To'ldiruvchi","D) Tutash"], ans:1,
+       exp:"Parallel to'g'ri chiziqlar kesuvchisi: almashma ichki burchaklar teng."},
+      {q:"Uchburchak ichki burchaklari yig'indisi:",
+       opts:["A) 90°","B) 180°","C) 270°","D) 360°"], ans:1,
+       exp:"Har qanday uchburchak burchaklari yig'indisi 180°."},
+      {q:"Teng yonli uchburchakda asosidagi burchaklar:",
+       opts:["A) Har xil","B) To'g'ri","C) Teng","D) O'tmas"], ans:2,
+       exp:"Teng yonli uchburchakda asosidagi ikkala burchak teng."},
+      {q:"Teng tomonli uchburchakning har bir burchagi:",
+       opts:["A) 45°","B) 60°","C) 90°","D) 30°"], ans:1,
+       exp:"Teng tomonli uchburchakda barcha burchaklar teng: 180°/3 = 60°"},
+      {q:"O'tkir burchak qanday burchak?",
+       opts:["A) 90° dan katta","B) 180° ga teng","C) 90° ga teng","D) 90° dan kichik"], ans:3,
+       exp:"O'tkir burchak: 0° < α < 90°"},
+      {q:"To'g'ri burchakli uchburchakda Pifagor teoremasi:",
+       opts:["A) a² = b² - c²","B) c² = a² + b²","C) a = b + c","D) c = a·b"], ans:1,
+       exp:"Pifagor: gipotenuz kvadrati = katetlar kvadratlari yig'indisi: c² = a² + b²"},
+      {q:"Perpendikulyar to'g'ri chiziqlar orasidagi burchak:",
+       opts:["A) 45°","B) 60°","C) 90°","D) 180°"], ans:2,
+       exp:"Perpendikulyar to'g'ri chiziqlar 90° burchak hosil qiladi."},
+      {q:"Uchburchak tashqi burchagi:",
+       opts:["A) Ichki burchaklarga teng","B) Qo'shni ichki burchakka teng","C) Qolgan ikkita ichki burchak yig'indisiga teng","D) 90°"], ans:2,
+       exp:"Tashqi burchak u bilan tutash bo'lmagan ikkita ichki burchak yig'indisiga teng."},
+      {q:"Median — bu uchburchakda:",
+       opts:["A) Burchak ikki bo'luvchi","B) Perpendikulyar balandlik","C) Tomonning o'rta nuqtasiga o'tkazilgan kесма","D) Aylana radiusi"], ans:2,
+       exp:"Median — uchburchak uchidan qarama-qarshi tomonning o'rta nuqtasiga o'tkazilgan kesma."}
+    ]
+  },
+  // KUN 10
+  { day:10, topics:["To'rtburchaklar","Ko'pburchaklar","Aylana va doira"],
+    questions:[
+      {q:"Kvadratning barcha burchaklari:",
+       opts:["A) 60°","B) 45°","C) 90°","D) 120°"], ans:2,
+       exp:"Kvadrat — to'g'ri to'rtburchak bo'lib, barcha burchaklari 90°."},
+      {q:"To'g'ri to'rtburchak perimetri (a va b tomonlar):",
+       opts:["A) a+b","B) a·b","C) 2(a+b)","D) 2a+b"], ans:2,
+       exp:"Perimetr P = 2(a+b)"},
+      {q:"Parallelogrammda qarama-qarshi tomonlar:",
+       opts:["A) Teng emas","B) Parallel va teng","C) Perpendikulyar","D) Har xil"], ans:1,
+       exp:"Parallelogrammning qarama-qarshi tomonlari parallel va teng."},
+      {q:"Aylana uzunligi formulasi:",
+       opts:["A) πr²","B) 2πr","C) πd²","D) r²π"], ans:1,
+       exp:"Aylana uzunligi: C = 2πr = πd"},
+      {q:"Doira yuzi formulasi:",
+       opts:["A) 2πr","B) πr","C) πr²","D) 2πr²"], ans:2,
+       exp:"Doira yuzi: S = πr²"},
+      {q:"Romb — bu:",
+       opts:["A) Barcha burchaklari teng to'rtburchak","B) Barcha tomonlari teng parallelogramm","C) Faqat bitta juft parallel tomonli to'rtburchak","D) Diagonallari teng to'rtburchak"], ans:1,
+       exp:"Romb — barcha to'rtta tomoni teng bo'lgan parallelogramm."},
+      {q:"Trapetsiyaning yuzini topish formulasi (a,b — asoslar, h — balandlik):",
+       opts:["A) (a+b)·h","B) (a+b)·h/2","C) a·b/2","D) a·h"], ans:1,
+       exp:"Trapetsiya yuzi: S = (a+b)·h/2"},
+      {q:"Diametr — bu:",
+       opts:["A) Radius","B) Aylananing yarmi","C) Markazdan o'tuvchi vatar","D) Aylana uzunligi"], ans:2,
+       exp:"Diametr — aylana markazidan o'tuvchi eng uzun vatar, d = 2r."},
+      {q:"To'g'ri oltiburchak ichki burchaklari yig'indisi:",
+       opts:["A) 540°","B) 720°","C) 900°","D) 360°"], ans:1,
+       exp:"n-burchakli ko'pburchak burchaklari yig'indisi = (n-2)×180°. n=6: 720°"},
+      {q:"Kvadrat yuzi (a — tomon):",
+       opts:["A) 4a","B) a²","C) 2a²","D) a/2"], ans:1,
+       exp:"Kvadrat yuzi S = a²"}
+    ]
+  },
+  // KUN 11
+  { day:11, topics:["Uchburchak o'xshashligi","Kosinuslar teoremasi","Sinuslar teoremasi"],
+    questions:[
+      {q:"Kosinuslar teoremasi: c² = ?",
+       opts:["A) a² + b²","B) a² + b² - 2ab·cosC","C) a² - b²","D) 2ab·cosC"], ans:1,
+       exp:"Kosinuslar teoremasi: c² = a² + b² - 2ab·cosC"},
+      {q:"Sinuslar teoremasi: a/sinA = ?",
+       opts:["A) b·sinB","B) 2R","C) b/cosB","D) R"], ans:1,
+       exp:"Sinuslar teoremasi: a/sinA = b/sinB = c/sinC = 2R"},
+      {q:"Uchburchaklar o'xshash bo'lishi uchun minimal shart:",
+       opts:["A) Ikki tomon teng","B) Barcha tomonlar teng","C) Ikki burchak teng","D) Perimetrlar teng"], ans:2,
+       exp:"Uchburchaklarda ikkita burchak teng bo'lsa, ular o'xshash (AA belgisi)."},
+      {q:"To'g'ri burchakli uchburchakda: sinA = ?",
+       opts:["A) gipotenuz/katet","B) yaqin katet/gipotenuz","C) qarama-qarshi katet/gipotenuz","D) katet/katet"], ans:2,
+       exp:"sinA = qarama-qarshi katet / gipotenuz"},
+      {q:"Uchburchak yuzi formulasi (yon tomonlar a, b va ular orasidagi C burchak):",
+       opts:["A) a·b","B) ab·sinC","C) ab·sinC/2","D) ab·cosC/2"], ans:2,
+       exp:"S = (1/2)·a·b·sinC"},
+      {q:"cosA = 0 bo'lganda A = ?",
+       opts:["A) 0°","B) 45°","C) 90°","D) 180°"], ans:2,
+       exp:"cosA = 0 bo'lganda A = 90°"},
+      {q:"O'xshash uchburchaklarda mos tomonlar nisbati:",
+       opts:["A) Har xil","B) Teng","C) O'xshashlik koeffitsientiga teng","D) Nolga teng"], ans:2,
+       exp:"O'xshash uchburchaklarda mos tomonlar nisbati o'xshashlik koeffitsientiga teng."},
+      {q:"Radiusi R bo'lgan aylanaga chizilgan uchburchak uchun sinuslar teoremasi: 2R = ?",
+       opts:["A) a·sinA","B) a/sinA","C) sinA/a","D) a+sinA"], ans:1,
+       exp:"2R = a/sinA (sinuslar teoremasi)"},
+      {q:"cosA = adjacent/hypotenuse bu qaysi tushuncha?",
+       opts:["A) Sinus","B) Tangens","C) Kosinus","D) Kotangens"], ans:2,
+       exp:"Kosinus = qo'shni katet / gipotenuz"},
+      {q:"To'g'ri burchakli uchburchakda Pifagor teoremasi qayerda ishlatiladi?",
+       opts:["A) Ixtiyoriy uchburchakda","B) Faqat teng tomonlida","C) To'g'ri burchakli uchburchakda","D) O'tmas burchaklida"], ans:2,
+       exp:"Pifagor teoremasi faqat to'g'ri burchakli uchburchak uchun: c² = a² + b²"}
+    ]
+  },
+  // KUN 12
+  { day:12, topics:["Vektorlar","Vektor koordinatalari","Skalar ko'paytma"],
+    questions:[
+      {q:"Vektor — bu:",
+       opts:["A) Faqat uzunlik","B) Yo'nalgan kesma","C) Burchak","D) Nuqta"], ans:1,
+       exp:"Vektor — uzunligi va yo'nalishi bor kattalik (yo'nalgan kesma)."},
+      {q:"Agar a = (3, 4) bo'lsa, |a| = ?",
+       opts:["A) 7","B) 5","C) 12","D) 25"], ans:1,
+       exp:"|a| = √(3²+4²) = √(9+16) = √25 = 5"},
+      {q:"a = (2,3) va b = (1,4) bo'lsa, a·b (skalar ko'paytma) = ?",
+       opts:["A) 10","B) 14","C) 12","D) 8"], ans:1,
+       exp:"a·b = 2×1 + 3×4 = 2 + 12 = 14"},
+      {q:"Ikki vektor perpendikulyar bo'lsa, ularning skalar ko'paytmasi:",
+       opts:["A) 1","B) -1","C) 0","D) ∞"], ans:2,
+       exp:"Perpendikulyar vektorlar: a·b = 0"},
+      {q:"Kollinear vektorlar — bu:",
+       opts:["A) Teng vektorlar","B) Bir to'g'ri chiziqda yotuvchi","C) Qarama-qarshi","D) Perpendikulyar"], ans:1,
+       exp:"Kollinear vektorlar — bir to'g'ri chiziqqa parallel vektorlar."},
+      {q:"a = (x₁,y₁), b = (x₂,y₂) bo'lsa, a+b = ?",
+       opts:["A) (x₁-x₂, y₁-y₂)","B) (x₁+x₂, y₁+y₂)","C) (x₁·x₂, y₁·y₂)","D) (x₂,y₂)"], ans:1,
+       exp:"Vektorlarni qo'shish: a+b = (x₁+x₂, y₁+y₂)"},
+      {q:"a = (1,0) — bu qaysi vektor?",
+       opts:["A) y o'qi birligi","B) x o'qi birligi","C) Nol-vektor","D) Diagonal"], ans:1,
+       exp:"(1,0) — x o'qi bo'yicha birlik vektor."},
+      {q:"Nol-vektor uzunligi:",
+       opts:["A) 1","B) ∞","C) 0","D) -1"], ans:2,
+       exp:"Nol-vektor uzunligi 0 ga teng."},
+      {q:"cos(θ) = a·b / (|a|·|b|) bu qanday formula?",
+       opts:["A) Skalar ko'paytma","B) Ikkita vektor orasidagi burchak","C:"C) Vektor uzunligi","D) Proyeksiya"], ans:1,
+       exp:"Ikkita vektor orasidagi burchak: cosθ = a·b/(|a||b|)"},
+      {q:"k·a vektori (k — son) qanday ataladi?",
+       opts:["A) Skalar ko'paytma","B) Vektorni songa ko'paytirish","C) Qo'shish","D) Proyeksiya"], ans:1,
+       exp:"k·a — vektorni songa ko'paytirish (kollinear vektor hosil bo'ladi)."}
+    ]
+  },
+  // KUN 13
+  { day:13, topics:["Koordinatalar sistemasi","To'g'ri chiziq tenglamasi","Aylana tenglamasi"],
+    questions:[
+      {q:"(3, 5) nuqtaning x-koordinatasi:",
+       opts:["A) 5","B) 3","C) 8","D) 0"], ans:1,
+       exp:"(x, y) formatida: x = 3"},
+      {q:"To'g'ri chiziq tenglamasi: y = kx + b. k = 0 bo'lsa:",
+       opts:["A) x o'qiga parallel","B) y o'qiga parallel","C) Diagonal","D) Yopiq egri"], ans:0,
+       exp:"k = 0 bo'lsa y = b — x o'qiga parallel to'g'ri chiziq."},
+      {q:"Markazi (0,0) va radiusi r bo'lgan aylana tenglamasi:",
+       opts:["A) x+y=r","B) x²+y²=r","C) x²+y²=r²","D) (x+y)²=r²"], ans:2,
+       exp:"Markazi (0,0) bo'lgan aylana: x² + y² = r²"},
+      {q:"Ikkita nuqta A(1,2) va B(4,6) orasidagi masofa:",
+       opts:["A) 3","B) 4","C) 5","D) 7"], ans:2,
+       exp:"d = √((4-1)²+(6-2)²) = √(9+16) = √25 = 5"},
+      {q:"Markazi (a,b) va radiusi r bo'lgan aylana tenglamasi:",
+       opts:["A) x²+y²=r²","B) (x-a)²+(y-b)²=r²","C) (x+a)²+(y+b)²=r","D) ax+by=r"], ans:1,
+       exp:"(x-a)² + (y-b)² = r²"},
+      {q:"O'q nuqtasi koordinatalari nima?",
+       opts:["A) (1,1)","B) (0,0)","C) (0,1)","D) (1,0)"], ans:1,
+       exp:"Koordinatalar o'qi nuqtasi (0,0) — origin."},
+      {q:"Ikki nuqta o'rtasidagi nuqta koordinatasi A(x₁,y₁), B(x₂,y₂):",
+       opts:["A) (x₁+x₂, y₁+y₂)","B) ((x₁+x₂)/2, (y₁+y₂)/2)","C) (x₂-x₁, y₂-y₁)","D) (x₁·x₂, y₁·y₂)"], ans:1,
+       exp:"O'rta nuqta: M = ((x₁+x₂)/2, (y₁+y₂)/2)"},
+      {q:"y o'qida yotgan nuqtaning x-koordinatasi:",
+       opts:["A) 1","B) -1","C) 0","D) y-koordinatasiga teng"], ans:2,
+       exp:"y o'qidagi nuqtalar: x = 0"},
+      {q:"y = 3x + 1 to'g'ri chiziqning y o'qi bilan kesishish nuqtasi:",
+       opts:["A) (0,3)","B) (1,0)","C) (0,1)","D) (3,1)"], ans:2,
+       exp:"x=0 qo'yganda: y = 0+1 = 1. Nuqta (0,1)."},
+      {q:"Aylana tenglamasi x² + y² = 25 ning radiusi:",
+       opts:["A) 25","B) 5","C) 10","D) √5"], ans:1,
+       exp:"r² = 25, r = 5"}
+    ]
+  },
+  // KUN 14
+  { day:14, topics:["Stereometriya: to'g'ri chiziqlar","Ko'pyoqlar","Kub va parallelepiped"],
+    questions:[
+      {q:"Fazoda ikkita to'g'ri chiziq qanday joylashishi mumkin?",
+       opts:["A) Faqat kesishadi","B) Faqat parallel","C) Kesishadi, parallel, qiyshiq","D) Faqat bir tekislikda"], ans:2,
+       exp:"Fazoda to'g'ri chiziqlar: kesishishi, parallel bo'lishi, yoki qiyshiq joylashishi mumkin."},
+      {q:"Kub — bu:",
+       opts:["A) Barcha qirralari teng bo'lmagan to'g'ri to'rtburchakli parallelepiped","B) Barcha qirralari teng bo'lgan to'g'ri to'rtburchakli parallelepiped","C) Piramida","D) Silindr"], ans:1,
+       exp:"Kub — barcha qirralari teng va barcha yuzlari kvadrat bo'lgan parallelepiped."},
+      {q:"Kubning yuz soni:",
+       opts:["A) 4","B) 6","C) 8","D) 12"], ans:1,
+       exp:"Kubda 6 ta yuz bor (oldingi, orqa, chap, o'ng, yuqori, quyi)."},
+      {q:"Kub hajmi (qirra a):",
+       opts:["A) a²","B) 6a²","C) a³","D) 3a"], ans:2,
+       exp:"Kub hajmi V = a³"},
+      {q:"To'g'ri to'rtburchakli parallelepiped hajmi:",
+       opts:["A) 2(ab+bc+ca)","B) abc","C) a+b+c","D) a²bc"], ans:1,
+       exp:"Parallelepiped hajmi V = a·b·c (uch o'lcham ko'paytmasi)"},
+      {q:"Ko'pyoq — bu:",
+       opts:["A) Silindr","B) Ko'p tekislik chegaralangan jism","C) Aylana","D) Doira"], ans:1,
+       exp:"Ko'pyoq — barcha yuzlari tekis ko'pburchaklar bo'lgan geometrik jism."},
+      {q:"Kubning barcha qirralari soni:",
+       opts:["A) 6","B) 8","C) 12","D) 4"], ans:2,
+       exp:"Kubda 12 ta qirra bor."},
+      {q:"Kubning to'la sirt yuzi (qirra a):",
+       opts:["A) a²","B) 4a²","C) 6a²","D) 8a²"], ans:2,
+       exp:"Kub to'la sirti: 6 × a² = 6a²"},
+      {q:"Fazoda parallel to'g'ri chiziqlar va tekislik:",
+       opts:["A) Kesishadi","B) Bir tekislikda yotadi","C) To'g'ri chiziq tekislikka parallel bo'lishi mumkin","D) Har doim kesishadi"], ans:2,
+       exp:"To'g'ri chiziq tekislikka parallel bo'lishi yoki tekislikda yotishi yoki kesishishi mumkin."},
+      {q:"Parallelepiped yuzlar soni:",
+       opts:["A) 4","B) 8","C) 6","D) 12"], ans:2,
+       exp:"Parallelepiped 6 ta yuzdan iborat."}
+    ]
+  },
+  // KUN 15
+  { day:15, topics:["Piramida","Silindr","Konus"],
+    questions:[
+      {q:"To'g'ri piramidaning balandligi qayerga tushadi?",
+       opts:["A) Asos uchiga","B) Asos markaziga","C) Qirraga","D) Yon yuzga"], ans:1,
+       exp:"To'g'ri piramidada balandlik asos markaziga perpendikular tushadi."},
+      {q:"Silindr hajmi formulasi (r — radius, h — balandlik):",
+       opts:["A) πr²","B) 2πrh","C) πr²h","D) πrh"], ans:2,
+       exp:"Silindr hajmi: V = πr²h"},
+      {q:"Konus hajmi formulasi:",
+       opts:["A) πr²h","B) πr²h/3","C) πrh","D) 2πrh/3"], ans:1,
+       exp:"Konus hajmi: V = πr²h/3"},
+      {q:"To'g'ri uchburchakli piramida nechanchi uchidan iborat?",
+       opts:["A) 3","B) 4","C) 5","D) 6"], ans:1,
+       exp:"To'g'ri uchburchakli piramida: 3 ta asos uchi + 1 ta tepa = 4 ta uch."},
+      {q:"Silindrning yon sirti yuzi (r — radius, h — balandlik):",
+       opts:["A) πr²","B) 2πr","C) 2πrh","D) πrh"], ans:2,
+       exp:"Silindr yon sirti: S = 2πrh"},
+      {q:"Konus yon sirti yuzi (r — radius, l — yanal qirra):",
+       opts:["A) πrl","B) πr²","C) 2πrl","D) πrl/2"], ans:0,
+       exp:"Konus yon sirti: S = πrl"},
+      {q:"To'g'ri piramida hajmi (S — asos yuzi, h — balandlik):",
+       opts:["A) S·h","B) S·h/2","C) S·h/3","D) 2S·h/3"], ans:2,
+       exp:"Piramida hajmi: V = S·h/3"},
+      {q:"Silindrning to'la sirti yuzi:",
+       opts:["A) 2πrh","B) 2πr(r+h)","C) πr²+2πrh","D) 2πr²"], ans:1,
+       exp:"Silindr to'la sirti: S = 2πr(r+h) = 2πr² + 2πrh"},
+      {q:"Konus asosining markazidan tepasiga o'tkazilgan kesma:",
+       opts:["A) Radius","B) Diametr","C) Balandlik","D) Yanal qirra"], ans:2,
+       exp:"Konus balandligi — asos markazidan tepasiga perpendikulyar kesma."},
+      {q:"Shar va sfera o'rtasidagi farq:",
+       opts:["A) Farq yo'q","B) Sfera — sirt, shar — hajmli jism","C) Shar — sirt, sfera — jism","D) Sfera kichikroq"], ans:1,
+       exp:"Sfera — yuzaki (chig'anoq), shar — ichki hajmni ham o'z ichiga olgan to'liq jism."}
+    ]
+  },
+];
+
+// Remaining days 16-30 - shorter versions
+const extraDays = [
+  {day:16, topics:["Shar va sfera","Jismlarning kombinatsiyasi"],
+   questions:[
+     {q:"Shar hajmi formulasi (R — radius):", opts:["A) 4πR²","B) 4πR³/3","C) πR³","D) 2πR³"], ans:1, exp:"Shar hajmi: V = 4πR³/3"},
+     {q:"Sfera yuzi formulasi:", opts:["A) 4πR²","B) 2πR²","C) πR²","D) 4πR"], ans:0, exp:"Sfera yuzi: S = 4πR²"},
+     {q:"Silindrga ichki chizilgan shar radiusi (r — silindr radiusi):", opts:["A) r","B) 2r","C) r/2","D) r√2"], ans:0, exp:"Silindrga ichki shar: R = r"},
+     {q:"Konusga ichki chizilgan sharning markazi qayerda?", opts:["A) Tepada","B) Asosda","C) Balandlik bo'ylab","D) Yon yuzda"], ans:2, exp:"Konus ichidagi sharning markazi balandlik chizig'ida joylashgan."},
+     {q:"Kub ichiga sig'adigan eng katta shar radiusi (kub qirrasi a):", opts:["A) a","B) a/2","C) a√3/2","D) a/4"], ans:1, exp:"Kub ichidagi maksimal shar: r = a/2"},
+     {q:"Ikkita piramida asosi bilan biriktirilsa:", opts:["A) Silindr","B) Konus","C) Bipramida","D) Prizma"], ans:2, exp:"Ikkita piramida asosi bilan biriktirilsa bipramida (ikki uchli piramida) hosil bo'ladi."},
+     {q:"Shar diametridan kesish hosil qiladi:", opts:["A) Aylana","B) Doira","C) Ellips","D) Kvadrat"], ans:1, exp:"Shar markazdan kesma — doira hosil qiladi."},
+     {q:"Prizma hajmi (S — asos, h — balandlik):", opts:["A) S/h","B) S·h/3","C) S·h","D) 2S·h"], ans:2, exp:"Prizma hajmi: V = S·h"},
+     {q:"To'g'ri prizma va qiya prizma farqi nima?", opts:["A) Hajm","B) Yon qirralarning holatiga ko'ra","C) Asos shakli","D) Yuzi"], ans:1, exp:"To'g'ri prizmada yon qirralar asosga perpendikulyar, qiya prizmada esa qiyshiq."},
+     {q:"Kub va parallelepiped orasidagi bog'liq:", opts:["A) Bog'liq emas","B) Kub — maxsus parallelepiped","C) Parallelepiped — maxsus kub","D) Har xil jismlar"], ans:1, exp:"Kub — barcha qirralari teng bo'lgan to'g'ri to'rtburchakli parallelepiped."}
+   ]
+  },
+  {day:17, topics:["Daraja va ildiz xossalari","Logarifm xossalari"],
+   questions:[
+     {q:"aᵐ × aⁿ = ?", opts:["A) aᵐ⁻ⁿ","B) aᵐ⁺ⁿ","C) aᵐⁿ","D) a²ᵐⁿ"], ans:1, exp:"Darajalar ko'paytmasida: aᵐ × aⁿ = aᵐ⁺ⁿ"},
+     {q:"aᵐ / aⁿ = ?", opts:["A) aᵐⁿ","B) aᵐ⁺ⁿ","C) aᵐ⁻ⁿ","D) a"], ans:2, exp:"Darajalar bo'linmasida: aᵐ/aⁿ = aᵐ⁻ⁿ"},
+     {q:"(aᵐ)ⁿ = ?", opts:["A) aᵐ⁺ⁿ","B) aᵐ⁻ⁿ","C) aᵐⁿ","D) a²ᵐ"], ans:2, exp:"Daraja ko'rsatkichi: (aᵐ)ⁿ = aᵐⁿ"},
+     {q:"log(a·b) = ?", opts:["A) log a · log b","B) log a + log b","C) log a - log b","D) log(a+b)"], ans:1, exp:"Ko'paytma logarifmi: log(ab) = log a + log b"},
+     {q:"log(a/b) = ?", opts:["A) log a + log b","B) log a / log b","C) log a - log b","D) log(a-b)"], ans:2, exp:"Bo'linma logarifmi: log(a/b) = log a - log b"},
+     {q:"log(aⁿ) = ?", opts:["A) n + log a","B) n · log a","C) log a / n","D) log a - n"], ans:1, exp:"Daraja logarifmi: log(aⁿ) = n·log a"},
+     {q:"a⁻¹ = ?", opts:["A) -a","B) a","C) 1/a","D) a²"], ans:2, exp:"Manfiy daraja: a⁻¹ = 1/a"},
+     {q:"log_a(a) = ?", opts:["A) a","B) 0","C) 1","D) 2"], ans:2, exp:"Asos bilan teng argumentning logarifmi: log_a(a) = 1"},
+     {q:"log_a(1) = ?", opts:["A) 1","B) a","C) -1","D) 0"], ans:3, exp:"log_a(1) = 0, chunki a⁰ = 1"},
+     {q:"√a = ?", opts:["A) a²","B) a^(1/2)","C) a^2","D) 2a"], ans:1, exp:"Kvadrat ildiz — yarim daraja: √a = a^(1/2)"}
+   ]
+  },
+  {day:18, topics:["Trigonometrik funksiyalar xossalari","Grafiklari"],
+   questions:[
+     {q:"sin funksiyasining eng katta qiymati:", opts:["A) ∞","B) π","C) 1","D) 2"], ans:2, exp:"sin funksiyasi [-1; 1] oraliqda: maksimal qiymati 1."},
+     {q:"cos funksiyasi qachon manfiy?", opts:["A) (0; π/2)","B) (π/2; 3π/2)","C) (0; π)","D) (3π/2; 2π)"], ans:1, exp:"cos funksiyasi (π/2; 3π/2) oraliqda manfiy."},
+     {q:"sin funksiyasining davri:", opts:["A) π","B) 2π","C) π/2","D) 4π"], ans:1, exp:"Sinus davri T = 2π"},
+     {q:"tg funksiyasining davri:", opts:["A) π","B) 2π","C) π/2","D) 3π"], ans:0, exp:"Tangens davri T = π"},
+     {q:"y=sinx grafigi Y o'qiga nisbatan simmetriyami?", opts:["A) Ha","B) Yo'q, X o'qiga","C) Yo'q, bosh nuqtaga","D) Simmetrik emas"], ans:2, exp:"y=sinx toq funksiya — bosh nuqtaga nisbatan simmetrik."},
+     {q:"cos(0) = ?", opts:["A) 0","B) -1","C) 1","D) √2/2"], ans:2, exp:"cos(0) = 1"},
+     {q:"sin(π) = ?", opts:["A) 1","B) -1","C) 0","D) π"], ans:2, exp:"sin(π) = 0"},
+     {q:"y = cos(x) funksiyasi juft yoki toqmi?", opts:["A) Toq","B) Juft","C) Na juft, na toq","D) Davriy"], ans:1, exp:"cos(-x) = cos(x), shuning uchun kosinus juft funksiya."},
+     {q:"sin(π/2) = ?", opts:["A) 0","B) √2/2","C) √3/2","D) 1"], ans:3, exp:"sin(π/2) = sin(90°) = 1"},
+     {q:"tg(π/4) = ?", opts:["A) 0","B) 1","C) √3","D) 1/√3"], ans:1, exp:"tg(π/4) = tg(45°) = 1"}
+   ]
+  },
+  {day:19, topics:["Ko'rsatkichli tenglamalar","Logarifmik tenglamalar"],
+   questions:[
+     {q:"2ˣ = 8 tenglamani yeching:", opts:["A) x=2","B) x=3","C) x=4","D) x=8"], ans:1, exp:"2³ = 8, shuning uchun x = 3"},
+     {q:"log₂(x) = 4 tenglamani yeching:", opts:["A) x=8","B) x=16","C) x=4","D) x=2"], ans:1, exp:"x = 2⁴ = 16"},
+     {q:"3ˣ⁺¹ = 9 tenglamani yeching:", opts:["A) x=0","B) x=1","C) x=2","D) x=3"], ans:1, exp:"9=3², shuning uchun x+1=2, x=1"},
+     {q:"log₃(x) = 2 da x = ?", opts:["A) 6","B) 9","C) 3","D) 8"], ans:1, exp:"x = 3² = 9"},
+     {q:"5ˣ = 1 ni yeching:", opts:["A) x=5","B) x=1","C) x=0","D) x=-1"], ans:2, exp:"5⁰ = 1, shuning uchun x = 0"},
+     {q:"log(x) + log(3) = log(15) da x = ?", opts:["A) 3","B) 5","C) 12","D) 45"], ans:1, exp:"log(3x) = log(15), 3x=15, x=5"},
+     {q:"4ˣ = 2 ni yeching:", opts:["A) x=1/4","B) x=1/2","C) x=2","D) x=4"], ans:1, exp:"4^(1/2) = √4 = 2, shuning uchun x = 1/2"},
+     {q:"ln(eˣ) = ?", opts:["A) e","B) x","C) 1","D) ex"], ans:1, exp:"ln va e bir-birining teskari funksiyalari: ln(eˣ) = x"},
+     {q:"Ko'rsatkichli tengsizlik 2ˣ > 4 ning yechimi:", opts:["A) x > 1","B) x > 2","C) x < 2","D) x > 4"], ans:1, exp:"4 = 2², shuning uchun x > 2"},
+     {q:"log₁₀(0.01) = ?", opts:["A) -1","B) -2","C) 2","D) 1"], ans:1, exp:"0.01 = 10⁻², shuning uchun log₁₀(0.01) = -2"}
+   ]
+  },
+  {day:20, topics:["Chiziqli tengsizliklar sistemasi","Modul","Irratsional tenglamalar"],
+   questions:[
+     {q:"|x - 2| = 5 tenglamani yeching:", opts:["A) x=7","B) x=3","C) x=7 va x=-3","D) x=-7 va x=3"], ans:2, exp:"|x-2|=5 => x-2=5 yoki x-2=-5, x=7 yoki x=-3"},
+     {q:"√(x-1) = 3 tenglamani yeching:", opts:["A) x=4","B) x=8","C) x=10","D) x=9"], ans:2, exp:"x-1=9, x=10"},
+     {q:"|x| > 3 tengsizlikni yeching:", opts:["A) -3<x<3","B) x>3","C) x<-3 yoki x>3","D) x>-3"], ans:2, exp:"|x|>3 => x<-3 yoki x>3"},
+     {q:"√x ≥ 0 bo'lishi uchun x:", opts:["A) x>0","B) x≥0","C) x>1","D) Har qanday"], ans:1, exp:"Kvadrat ildiz ta'rif sohasi: x ≥ 0"},
+     {q:"Chiziqli tengsizliklar sistemasi: x>1 va x<5, yechimi:", opts:["A) x>5","B) 1<x<5","C) x<1","D) Yechim yo'q"], ans:1, exp:"Ikki shart bir vaqtda: 1 < x < 5"},
+     {q:"√(2x+1) = x - 1 tenglamani yeching:", opts:["A) x=4","B) x=0","C) x=4 (tekshirish kerak)","D) x=1"], ans:2, exp:"2x+1=(x-1)², x²-4x=0, x=0 yoki x=4. x≥1 shartini tekshirganda x=4."},
+     {q:"|2x - 4| ≤ 6 ni yeching:", opts:["A) -1≤x≤5","B) x≤5","C) x≥-1","D) -1<x<5"], ans:0, exp:"-6 ≤ 2x-4 ≤ 6, -2 ≤ 2x ≤ 10, -1 ≤ x ≤ 5"},
+     {q:"Irratsional tenglama √(x²-4) = 0 yechimi:", opts:["A) x=2","B) x=±2","C) x=4","D) x=0"], ans:1, exp:"x²-4=0, x²=4, x=±2"},
+     {q:"Tengsizlik: x² > 9 yechimi:", opts:["A) x>3","B) -3<x<3","C) x<-3 yoki x>3","D) x>-3"], ans:2, exp:"x²>9 => |x|>3 => x<-3 yoki x>3"},
+     {q:"x ≥ 0 va x ≤ 0 sistemasi yechimi:", opts:["A) Yechim yo'q","B) x=0","C) x>0","D) Barcha x"], ans:1, exp:"Faqat x=0 ikkala shartni bir vaqtda qanoatlantiradi."}
+   ]
+  },
+  // Days 21-30: Mixed review
+  {day:21, topics:["Aralash: Algebra takrorlash"],
+   questions:[
+     {q:"(2+3i)(2-3i) = ? (i² = -1)", opts:["A) 4-9","B) 13","C) 4+9i","D) 1"], ans:1, exp:"(2+3i)(2-3i) = 4-9i² = 4+9 = 13"},
+     {q:"Kombinatorika: nC2 = n(n-1)/2. n=5 da nC2=?", opts:["A) 8","B) 10","C) 12","D) 15"], ans:1, exp:"5×4/2 = 10"},
+     {q:"Ehtimollik: 1 tashlanganda juft son tushish ehtimolligi:", opts:["A) 1/2","B) 1/3","C) 1/6","D) 2/3"], ans:0, exp:"Juft: 2,4,6 — 3 ta. Jami: 6. P = 3/6 = 1/2"},
+     {q:"Binomial teorema: (a+b)² koeffitsientlari:", opts:["A) 1,1,1","B) 1,2,1","C) 1,3,1","D) 2,2,2"], ans:1, exp:"(a+b)² = a² + 2ab + b² — koeffitsientlar 1,2,1"},
+     {q:"Statistikada o'rtacha qiymat: 2,4,6,8,10 ning o'rtachasi:", opts:["A) 4","B) 5","C) 6","D) 8"], ans:2, exp:"Yig'indi: 30, soni: 5, o'rtacha: 30/5 = 6"},
+     {q:"Faktorial: 4! = ?", opts:["A) 12","B) 16","C) 24","D) 8"], ans:2, exp:"4! = 4×3×2×1 = 24"},
+     {q:"Permutatsiya: P(5,2) = 5!/(5-2)! = ?", opts:["A) 10","B) 20","C) 5","D) 30"], ans:1, exp:"P(5,2) = 5×4 = 20"},
+     {q:"Ikki hodisaning birlashma ehtimolligi P(A∪B) = P(A) + P(B) qachon to'g'ri?", opts:["A) Har doim","B) A va B mos kelmaydigan bo'lsa","C) A va B teng bo'lsa","D) Hech qachon"], ans:1, exp:"P(A∪B) = P(A)+P(B) faqat mos kelmaydigan (mutually exclusive) hodisalar uchun."},
+     {q:"Median — bu:", opts:["A) Eng ko'p takrorlangan son","B) O'rtadagi qiymat","C) O'rtacha","D) Maksimal va minimal farqi"], ans:1, exp:"Median — tartibga solingan qatordagi o'rtadagi qiymat."},
+     {q:"0! = ?", opts:["A) 0","B) 1","C) -1","D) ∞"], ans:1, exp:"0! = 1 — bu matematik ta'rif."}
+   ]
+  },
+  {day:22, topics:["Aralash: Trigonometriya takrorlash"],
+   questions:[
+     {q:"sin(60°) = ?", opts:["A) 1/2","B) √2/2","C) √3/2","D) 1"], ans:2, exp:"sin(60°) = √3/2"},
+     {q:"cos(30°) = ?", opts:["A) 1/2","B) √3/2","C) √2/2","D) 1"], ans:1, exp:"cos(30°) = √3/2"},
+     {q:"tg(30°) = ?", opts:["A) √3","B) 1","C) 1/√3","D) √3/2"], ans:2, exp:"tg(30°) = 1/√3 = √3/3"},
+     {q:"Radianda 180° = ?", opts:["A) π/2","B) π","C) 2π","D) 3π"], ans:1, exp:"180° = π radian"},
+     {q:"sin(-90°) = ?", opts:["A) 1","B) 0","C) -1","D) √2/2"], ans:2, exp:"sin(-90°) = -sin(90°) = -1"},
+     {q:"cos(0°) = ?", opts:["A) 0","B) 1","C) -1","D) √3/2"], ans:1, exp:"cos(0°) = 1"},
+     {q:"tg(90°) qiymati:", opts:["A) 0","B) 1","C) ∞","D) -1"], ans:2, exp:"tg(90°) — aniqlanmagan (mavjud emas), +∞ ga intiladi."},
+     {q:"sin(150°) = ?", opts:["A) -1/2","B) √3/2","C) 1/2","D) -√3/2"], ans:2, exp:"sin(150°) = sin(180°-30°) = sin(30°) = 1/2"},
+     {q:"cos(120°) = ?", opts:["A) 1/2","B) √3/2","C) -1/2","D) -√3/2"], ans:2, exp:"cos(120°) = -cos(60°) = -1/2"},
+     {q:"sin²(30°) + cos²(30°) = ?", opts:["A) 0","B) 1/2","C) 2","D) 1"], ans:3, exp:"Asosiy ayniyat: sin²α + cos²α = 1, har qanday α uchun."}
+   ]
+  },
+  {day:23, topics:["Planimetriya takrorlash","Yuzalar"],
+   questions:[
+     {q:"Uchburchak yuzi (asos a, balandlik h):", opts:["A) a·h","B) a+h","C) a·h/2","D) 2a·h"], ans:2, exp:"Uchburchak yuzi: S = a·h/2"},
+     {q:"To'g'ri to'rtburchak diagonali (a, b tomonlar):", opts:["A) a+b","B) √(a²+b²)","C) a·b","D) 2(a+b)"], ans:1, exp:"Diagonal d = √(a²+b²) — Pifagor teoremasi."},
+     {q:"Parallelogramm yuzi:", opts:["A) asos × balandlik","B) a+b","C) 2(a+b)","D) asos²"], ans:0, exp:"Parallelogramm yuzi: S = a·h"},
+     {q:"Doira sektori yuzi (r, α — radian):", opts:["A) πr²","B) αr²/2","C) 2πr","D) αr"], ans:1, exp:"Sektor yuzi: S = αr²/2"},
+     {q:"Romb diagonallari d₁ va d₂ bo'lsa, yuzi:", opts:["A) d₁+d₂","B) d₁·d₂/2","C) d₁·d₂","D) 2(d₁+d₂)"], ans:1, exp:"Romb yuzi: S = d₁·d₂/2"},
+     {q:"Doira sektori yoy uzunligi (r, α — radian):", opts:["A) rα","B) r²α","C) 2rα","D) πr"], ans:0, exp:"Yoy uzunligi: l = rα"},
+     {q:"Uchburchak perimetri:", opts:["A) a·b·c","B) a+b+c","C) 2(a+b+c)","D) a²+b²"], ans:1, exp:"Perimetr — uch tomonning yig'indisi: P = a+b+c"},
+     {q:"Kvadrat diagonal (tomon a):", opts:["A) a","B) 2a","C) a√2","D) a√3"], ans:2, exp:"Kvadrat diagonali: d = a√2"},
+     {q:"Teng tomonli uchburchak yuzi (tomon a):", opts:["A) a²/2","B) a²√3/4","C) a²√3/2","D) 3a²/4"], ans:1, exp:"Teng tomonli uchburchak yuzi: S = a²√3/4"},
+     {q:"To'g'ri trapetsiya — bu:", opts:["A) Barcha tomonlari teng","B) Bir yon tomoni perpendikular asosga","C) Asoslari teng","D) Burchaklari teng"], ans:1, exp:"To'g'ri trapetsiyada bir yon tomoni asoslarga perpendikulyar."}
+   ]
+  },
+  {day:24, topics:["Stereometriya takrorlash","Hajmlar"],
+   questions:[
+     {q:"Shar diametrini 2 baravarga oshirsak, hajm necha baravarga ortadi?", opts:["A) 2","B) 4","C) 6","D) 8"], ans:3, exp:"V = 4πR³/3. R → 2R: V → 8V. Hajm 8 baravarga ortadi."},
+     {q:"Silindr balandligini 2 baravarga oshirsak, hajm:", opts:["A) O'zgarmaydi","B) 2 baravarga ortadi","C) 4 baravarga ortadi","D) 1/2 ga kamayadi"], ans:1, exp:"V=πr²h, h→2h bo'lsa V→2V."},
+     {q:"To'g'ri prizmaning lateral sirti:", opts:["A) Perimetr × balandlik","B) Asos yuzi × 2","C) Asos perimetri + balandlik","D) Yuzlar yig'indisi"], ans:0, exp:"To'g'ri prizma lateral sirti: S = P·h (P — asos perimetri)"},
+     {q:"Shar va silindrning diametri va balandligi teng bo'lsa, hajmlar nisbati:", opts:["A) 1:1","B) 2:3","C) 3:2","D) 1:2"], ans:1, exp:"Vshar/Vsilindr = (4πR³/3)/(πR²·2R) = 2/3"},
+     {q:"Piramida va prizma asosi va balandligi teng bo'lsa, hajmlar nisbati:", opts:["A) 1:3","B) 1:2","C) 2:3","D) 1:1"], ans:0, exp:"Vpiramida = Vprizma/3, nisbat 1:3"},
+     {q:"Konus va silindr asosi va balandligi teng bo'lsa, hajmlar nisbati:", opts:["A) 1:2","B) 1:3","C) 2:3","D) 1:1"], ans:1, exp:"Vkonus/Vsilindr = (πr²h/3)/(πr²h) = 1/3"},
+     {q:"To'g'ri uchburchakli prizma hajmi (a,b,c — asos tomonlari, h — balandlik):", opts:["A) a·b·c·h","B) a·b·h/2","C) (a+b+c)·h","D) a·b·c"], ans:1, exp:"Prizma hajmi = asos yuzi × balandlik. Uchburchak yuzi = a·b/2 (to'g'ri burchakli)."},
+     {q:"Kub qirrasini 3 baravarga oshirsak, hajm:", opts:["A) 3 baravarga","B) 9 baravarga","C) 27 baravarga","D) 6 baravarga"], ans:2, exp:"V=a³, a→3a: V→27a³. 27 baravarga ortadi."},
+     {q:"Silindrning to'la sirti = yon sirti + ?", opts:["A) 1 asos","B) 2 asos","C) Diametr","D) Balandlik"], ans:1, exp:"To'la sirt = yon sirt + 2 ta asos: S = 2πrh + 2πr²"},
+     {q:"Sfera yuzi va shar hajmi nisbati (R — radius):", opts:["A) 4/R","B) 3/R","C) R/4","D) R/3"], ans:1, exp:"S/V = 4πR²/(4πR³/3) = 3/R"}
+   ]
+  },
+  {day:25, topics:["Hosila va integral takrorlash"],
+   questions:[
+     {q:"f(x) = x⁴ - 3x² + 1 ning hosilasi:", opts:["A) 4x³-3x","B) 4x³-6x","C) x³-6x","D) 4x-6"], ans:1, exp:"f'(x) = 4x³ - 6x"},
+     {q:"f(x) = sin(2x) ning hosilasi:", opts:["A) cos(2x)","B) 2cos(2x)","C) -sin(2x)","D) -2sin(2x)"], ans:1, exp:"(sin(2x))' = 2cos(2x) — tashqi va ichki hosila."},
+     {q:"∫(x³ + 2x) dx = ?", opts:["A) x⁴+x²+C","B) x⁴/4+x²+C","C) 3x²+2+C","D) x³+2+C"], ans:1, exp:"∫(x³+2x)dx = x⁴/4 + x² + C"},
+     {q:"Aniq integral ∫₀¹ x³ dx = ?", opts:["A) 1/4","B) 1/3","C) 1","D) 1/2"], ans:0, exp:"[x⁴/4]₀¹ = 1/4 - 0 = 1/4"},
+     {q:"f(x) = (x²+1)³ ning hosilasi:", opts:["A) 3(x²+1)²","B) 6x(x²+1)²","C) (x²+1)²","D) 2x·3"], ans:1, exp:"Murakkab funksiya: f'(x) = 3(x²+1)² · 2x = 6x(x²+1)²"},
+     {q:"f(x) = x·sin(x) ning hosilasi:", opts:["A) cos(x)","B) sin(x)+x·cos(x)","C) x·cos(x)","D) -x·cos(x)"], ans:1, exp:"Ko'paytma: (x·sinx)' = sinx + x·cosx"},
+     {q:"∫₀^π sin(x) dx = ?", opts:["A) 0","B) 2","C) π","D) 1"], ans:1, exp:"[-cosx]₀^π = -cos(π)+cos(0) = 1+1 = 2"},
+     {q:"f(x) = ln(x²) ning hosilasi:", opts:["A) 1/x²","B) 2/x","C) 2x/x²","D) 1/2x"], ans:1, exp:"ln(x²) = 2ln(x), hosilasi: 2/x"},
+     {q:"Funksiya f(x)=x³-3x ning lokal minimumi:", opts:["A) x=0","B) x=1","C) x=-1","D) x=2"], ans:1, exp:"f'(x)=3x²-3=0, x=±1. f''(x)=6x. f''(1)=6>0, shuning uchun x=1 da minimum."},
+     {q:"∫eˣ·cos(x)dx ni hisoblash usuli:", opts:["A) To'g'ridan to'g'ri","B) Bo'lak-bo'lak integrallash","C) O'zgaruvchi almashtirish","D) Logarifm"], ans:1, exp:"Bu turdagi integral bo'lak-bo'lak integrallash usuli bilan hisoblanadi."}
+   ]
+  },
+  {day:26, topics:["Koordinatalar va vektorlar takrorlash"],
+   questions:[
+     {q:"A(2,3) va B(6,7) nuqtalar orasidagi masofa:", opts:["A) 4√2","B) 8","C) 5√2","D) 6"], ans:0, exp:"d=√((6-2)²+(7-3)²)=√(16+16)=√32=4√2"},
+     {q:"Vektorlar a=(1,2) va b=(2,-1) perpendikularmi?", opts:["A) Ha","B) Yo'q","C) Parallel","D) Teng"], ans:0, exp:"a·b=1×2+2×(-1)=2-2=0. Skalar ko'paytma 0 → perpendikulyar."},
+     {q:"O'rtacha nuqta: A(0,0), B(4,6) orasida:", opts:["A) (2,3)","B) (4,6)","C) (1,2)","D) (2,6)"], ans:0, exp:"M=((0+4)/2,(0+6)/2)=(2,3)"},
+     {q:"y=2x+1 va y=2x-3 to'g'ri chiziqlar:", opts:["A) Kesishadi","B) Parallel","C) Bir xil","D) Perpendikulyar"], ans:1, exp:"Burchak koeffitsientlari teng (k=2), shuning uchun parallel."},
+     {q:"Aylana x²+y²-4x+2y=0 markazini toping:", opts:["A) (4,-2)","B) (2,-1)","C) (-2,1)","D) (1,2)"], ans:1, exp:"(x-2)²+(y+1)²=5. Markaz (2,-1)."},
+     {q:"a=(3,4), b=(-4,3) vektorlar orasidagi burchak:", opts:["A) 0°","B) 45°","C) 90°","D) 180°"], ans:2, exp:"a·b=3×(-4)+4×3=-12+12=0. Perpendikulyar → 90°"},
+     {q:"To'g'ri chiziq y=kx+b da k — nima?", opts:["A) y-kesma","B) Burchak koeffitsienti","C) x-kesma","D) Uzunlik"], ans:1, exp:"k — burchak koeffitsienti (slope), to'g'ri chiziqning qiyaligi."},
+     {q:"Ikki parallel to'g'ri chiziq y=3x+1 va y=3x+5 orasidagi masofa:", opts:["A) 4","B) 4/√10","C) √10","D) 5"], ans:1, exp:"d=|b₂-b₁|/√(k²+1)=|5-1|/√10=4/√10=2√10/5"},
+     {q:"Vektor a=(5,0) ning x o'qi bilan burchagi:", opts:["A) 90°","B) 45°","C) 0°","D) 180°"], ans:2, exp:"(5,0) x o'qi bo'ylab yo'nalgan — burchak 0°."},
+     {q:"A(1,1) va B(4,5) orqali o'tuvchi to'g'ri chiziq tenglamasi:", opts:["A) y=x","B) y=(4/3)x-1/3","C) y=2x-1","D) y=x+1"], ans:1, exp:"k=(5-1)/(4-1)=4/3. y-1=(4/3)(x-1), y=(4/3)x-1/3"}
+   ]
+  },
+  {day:27, topics:["Umumiy takrorlash: Algebra va Analiz"],
+   questions:[
+     {q:"∫₀² (x²-x) dx = ?", opts:["A) 2/3","B) 4/3","C) 2","D) 1/3"], ans:0, exp:"[x³/3-x²/2]₀² = 8/3-4/2 = 8/3-2 = 2/3"},
+     {q:"f(x)=x²-4x+3 ning minimumi:", opts:["A) x=2, f=1","B) x=2, f=-1","C) x=4, f=3","D) x=0, f=3"], ans:1, exp:"f'(x)=2x-4=0, x=2. f(2)=4-8+3=-1. Minimum (-1)."},
+     {q:"log₂(16) + log₂(4) = ?", opts:["A) log₂(20)","B) 6","C) log₂(64)","D) 4"], ans:1, exp:"log₂(16)=4, log₂(4)=2. Yig'indi 6."},
+     {q:"sin(π/6) + cos(π/3) = ?", opts:["A) √2","B) 1","C) √3/2","D) 1/2"], ans:1, exp:"sin(30°)+cos(60°)=1/2+1/2=1"},
+     {q:"Arifmetik progressiya: a₁=3, d=4, S₅=?", opts:["A) 55","B) 40","C) 35","D) 45"], ans:0, exp:"S₅=5/2×(2×3+4×4)=5/2×22=55"},
+     {q:"2^10 = ?", opts:["A) 512","B) 1024","C) 2048","D) 256"], ans:1, exp:"2^10 = 1024"},
+     {q:"f(x)=eˣ+x va f'(1)=?", opts:["A) e","B) e+1","C) e+2","D) 2e"], ans:1, exp:"f'(x)=eˣ+1. f'(1)=e+1"},
+     {q:"Geometrik progressiya: b₁=1, q=2, S₄=?", opts:["A) 8","B) 15","C) 16","D) 12"], ans:1, exp:"S₄=b₁(q⁴-1)/(q-1)=1×(16-1)/1=15"},
+     {q:"∫(3x²-2x+1)dx = ?", opts:["A) 6x-2+C","B) x³-x²+x+C","C) 3x³-x²+C","D) x³-2x+C"], ans:1, exp:"∫(3x²-2x+1)dx = x³ - x² + x + C"},
+     {q:"y=x³-3x² da infleksiya nuqtasi:", opts:["A) x=0","B) x=1","C) x=2","D) x=3"], ans:1, exp:"f''(x)=6x-6=0, x=1. Infleksiya nuqtasi x=1."}
+   ]
+  },
+  {day:28, topics:["Umumiy takrorlash: Geometriya"],
+   questions:[
+     {q:"Teng yonli trapetsiyaning diagonallari:", opts:["A) Perpendikulyar","B) Teng","C) Parallel","D) Kesishmaydi"], ans:1, exp:"Teng yonli trapetsiyada diagonallar teng."},
+     {q:"Aylana ichiga chizilgan to'rtburchak burchaklari yig'indisi:", opts:["A) 180°","B) 360°","C) 270°","D) 540°"], ans:1, exp:"Har qanday to'rtburchak burchaklari yig'indisi 360°."},
+     {q:"To'g'ri burchakli uchburchakda gipotenuz hisobi cos orqali (A burchak, c gipotenuz):", opts:["A) c·sinA","B) c·cosA","C) a/cosA","D) a·cosA"], ans:1, exp:"b = c·cosA (yaqin katet = gipotenuz × kosinus)"},
+     {q:"Ikki aylana bir-birini tashqaridan tutib tursa, markazlar orasidagi masofa:", opts:["A) |r₁-r₂|","B) r₁+r₂","C) r₁·r₂","D) √(r₁²+r₂²)"], ans:1, exp:"Tashqi tegish: d = r₁ + r₂"},
+     {q:"Uchburchak medianasi qayerda kesishadi?", opts:["A) O'rtacha nuqta","B) Sirtmoq markazida","C) Og'irlik markazi (sentroyid)","D) Balandlik asosida"], ans:2, exp:"Uchburchak medianalari og'irlik markazida (sentroyid) kesishadi."},
+     {q:"To'g'ri prizmaning yon sirti:", opts:["A) Asos yuzi","B) Lateral yuzlar yig'indisi","C) Asos perimetri × balandlik","D) Asos × balandlik / 2"], ans:2, exp:"To'g'ri prizma lateral sirti: S = P×h"},
+     {q:"Uchburchak bissektrisasi — bu:", opts:["A) Balandlik","B) O'rta chizig'i","C) Median","D) Burchakni teng ikkiga bo'luvchi kesma"], ans:3, exp:"Bissektrisa — burchakni teng ikkiga bo'ladigan kesma."},
+     {q:"Perpendikulyar to'g'ri chiziqlar burchak koeffitsientlari k₁ va k₂ uchun:", opts:["A) k₁=k₂","B) k₁+k₂=0","C) k₁·k₂=-1","D) k₁-k₂=1"], ans:2, exp:"Perpendikulyar to'g'ri chiziqlar: k₁·k₂ = -1"},
+     {q:"Kubning asosiy diagonali (qirra a):", opts:["A) a√2","B) a√3","C) 2a","D) a√6"], ans:1, exp:"Kub asosiy diagonali: d = a√3"},
+     {q:"To'g'ri burchakli parallelepipedning asosiy diagonali (a,b,c):", opts:["A) a+b+c","B) √(a²+b²)","C) √(a²+b²+c²)","D) a·b·c"], ans:2, exp:"Parallelepiped diagonali: d = √(a²+b²+c²)"}
+   ]
+  },
+  {day:29, topics:["Yakuniy takrorlash: Murakkab masalalar"],
+   questions:[
+     {q:"x⁴-5x²+4=0 tenglamani yeching:", opts:["A) x=±1; ±2","B) x=±2; ±4","C) x=1;2","D) x=4;5"], ans:0, exp:"t=x²: t²-5t+4=0, (t-1)(t-4)=0, t=1 yoki t=4. x=±1 yoki x=±2"},
+     {q:"sin(x)+cos(x)=√2 tenglamaning yechimi:", opts:["A) x=π/4+πn","B) x=π/2+2πn","C) x=π/4+2πn","D) x=2πn"], ans:2, exp:"sin(x+π/4)=1, x+π/4=π/2+2πn, x=π/4+2πn"},
+     {q:"lim(x→0) sin(x)/x = ?", opts:["A) 0","B) ∞","C) sin(1)","D) 1"], ans:3, exp:"Muhim limit: lim(x→0) sin(x)/x = 1"},
+     {q:"∫₁² (1/x) dx = ?", opts:["A) ln(2)","B) 1","C) e","D) 0"], ans:0, exp:"[ln|x|]₁² = ln2 - ln1 = ln2"},
+     {q:"f(x)=x·eˣ funksiyasining lokal ekstremumlari:", opts:["A) x=0 da minimum","B) x=-1 da minimum","C) x=1 da minimum","D) Ekstremum yo'q"], ans:1, exp:"f'(x)=eˣ+x·eˣ=eˣ(1+x)=0 → x=-1. f''(-1)>0 → minimum."},
+     {q:"Aylana ichiga chizilgan to'g'ri burchakli uchburchak gipotenuzasi:", opts:["A) r","B) 2r","C) r√2","D) r√3"], ans:1, exp:"To'g'ri burchakli uchburchak aylana ichiga chizilganda gipotenuz diametr: 2r"},
+     {q:"Geometrik progressiya cheksiz yig'indisi |q|<1 da:", opts:["A) b₁/(1+q)","B) b₁/(1-q)","C) b₁·q","D) ∞"], ans:1, exp:"Cheksiz geometrik progressiya yig'indisi: S = b₁/(1-q), |q|<1"},
+     {q:"Parallel chiziqlar orasidagi masofa y=2x+1 va y=2x+6:", opts:["A) 5/√5","B) 5","C) √5","D) 1"], ans:0, exp:"d=|b₂-b₁|/√(k²+1)=5/√5=√5"},
+     {q:"Koordinata tekisligida A(0,3), B(4,0), C(0,0) uchburchak yuzi:", opts:["A) 3","B) 6","C) 12","D) 7"], ans:1, exp:"To'g'ri burchakli uchburchak: S = 3×4/2 = 6"},
+     {q:"tg(α)=3/4 bo'lsa, sin(α)=? (α o'tkir burchak)", opts:["A) 3/5","B) 4/5","C) 3/4","D) 4/3"], ans:0, exp:"tg=3/4 → katetlar 3 va 4, gipotenuz 5. sin=3/5"}
+   ]
+  },
+  {day:30, topics:["Yakuniy imtihon — Barcha mavzular"],
+   questions:[
+     {q:"Nechta haqiqiy son ham ratsional, ham irratsional bo'ladi?", opts:["A) Ko'p","B) 1","C) 0","D) Barcha sonlar"], ans:2, exp:"Hech bir son bir vaqtda ham ratsional, ham irratsional bo'la olmaydi."},
+     {q:"f(x)=2x³-3x² ning infleksiya nuqtasi:", opts:["A) x=0","B) x=1/2","C) x=1","D) x=3/2"], ans:1, exp:"f''(x)=12x-6=0, x=1/2. Infleksiya nuqtasi."},
+     {q:"Parallelepiped asosiy diagonali (3,4,12):", opts:["A) 13","B) 15","C) 17","D) 19"], ans:0, exp:"d=√(9+16+144)=√169=13"},
+     {q:"log₆(36) = ?", opts:["A) 6","B) 3","C) 2","D) 4"], ans:2, exp:"6²=36, shuning uchun log₆(36)=2"},
+     {q:"y=|x²-4| funksiyasida f(-3)=?", opts:["A) 5","B) -5","C) 13","D) 7"], ans:0, exp:"f(-3)=|9-4|=|5|=5"},
+     {q:"Uchburchak uchlaridan o'tuvchi aylana — bu:", opts:["A) Ichki aylana","B) Chizilgan aylana","C) Tashqi aylana","D) Urinma aylana"], ans:1, exp:"Uchburchak uch uchidan o'tuvchi aylana — chizilgan (circumscribed) aylana."},
+     {q:"∫₋₁¹ x³ dx = ?", opts:["A) 1/2","B) 0","C) 2","D) 1/4"], ans:1, exp:"x³ — toq funksiya, simmetrik oraliqda integrali 0."},
+     {q:"(1+1/n)ⁿ nima ga yaqinlashadi (n→∞)?", opts:["A) 1","B) π","C) e","D) 2"], ans:2, exp:"Mashhur limit: lim(1+1/n)ⁿ = e ≈ 2.718..."},
+     {q:"Barcha haqiqiy sonlar to'plami qanday belgilanadi?", opts:["A) N","B) Z","C) Q","D) R"], ans:3, exp:"R — haqiqiy sonlar to'plami. N-natural, Z-butun, Q-ratsional."},
+     {q:"Matematik induksiya metodida birinchi qadam:", opts:["A) n=0 uchun isbotlash","B) n=1 uchun isbotlash","C) n=k uchun isbotlash","D) n=∞ uchun tekshirish"], ans:1, exp:"Matematik induksiya: 1) n=1 uchun isbotlash, 2) n=k dan n=k+1 ga o'tish."}
+   ]
+  }
+];
+
+const allDays = [...days, ...extraDays];
+
+// ===================== STATE =====================
+let currentDay = 1;
+let answers = {};
+let scores = {};
+let checked = {};
+
+function getDay(n) { return allDays.find(d => d.day === n); }
+
+// ===================== RENDER DAY GRID =====================
+function renderDayGrid() {
+  const grid = document.getElementById('dayGrid');
+  grid.innerHTML = '';
+  for(let i=1;i<=30;i++){
+    const btn = document.createElement('button');
+    btn.className = 'day-btn' + (i===currentDay?' active':'') + (scores[i]!==undefined?' completed':'');
+    btn.textContent = i+'-kun';
+    btn.onclick = () => selectDay(i);
+    grid.appendChild(btn);
+  }
+  const filled = Object.keys(scores).length;
+  document.getElementById('mainProgress').style.width = (filled/30*100)+'%';
+}
+
+// ===================== RENDER TEST =====================
+function renderTest() {
+  const dayData = getDay(currentDay);
+  if(!dayData){ document.getElementById('testArea').innerHTML='<p style="color:var(--muted)">Yuklanmoqda...</p>'; return; }
+  const isChecked = checked[currentDay];
+
+  let html = `<div class="day-header">
+    <h2>📅 ${currentDay}-kun</h2>
+    <div class="topics">${dayData.topics.map(t=>`<span class="topic-tag">📖 ${t}</span>`).join('')}</div>
+  </div>`;
+
+  html += `<div class="score-bar">
+    <div class="score-info">Savollar: <span>10 ta</span> | Mavzular: <span>${dayData.topics.length}</span></div>
+    <button class="check-btn" onclick="checkAnswers()" ${isChecked?'disabled':''}>
+      ${isChecked?'✅ Tekshirildi':'Javoblarni tekshirish'}
+    </button>
+  </div>`;
+
+  html += '<div id="qList">';
+  dayData.questions.forEach((q,qi) => {
+    const sel = answers[currentDay]?.[qi];
+    const isCorrect = isChecked && sel===q.ans;
+    const isWrong = isChecked && sel!==undefined && sel!==q.ans;
+
+    html += `<div class="question-card">
+      <div class="q-num">Savol ${qi+1}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">`;
+
+    q.opts.forEach((opt,oi) => {
+      let cls = '';
+      if(isChecked){
+        if(oi===q.ans) cls='correct';
+        else if(oi===sel && sel!==q.ans) cls='wrong';
+      } else if(sel===oi) cls='selected';
+      const letters = ['A','B','C','D'];
+      html += `<button class="option-btn ${cls}" 
+        onclick="${isChecked?'':'selectAnswer('+qi+','+oi+')'}" 
+        ${isChecked?'disabled':''}>
+        <span class="opt-letter">${letters[oi]}</span>
+        ${opt.substring(3)}
+      </button>`;
+    });
+
+    html += `</div>
+      <div class="explanation ${isChecked?'show':''}" id="exp${qi}">
+        💡 ${q.exp}
+      </div>
+    </div>`;
+  });
+  html += '</div>';
+
+  if(isChecked){
+    const sc = scores[currentDay];
+    const pct = Math.round(sc/10*100);
+    let emoji = pct>=80?'🏆':pct>=60?'👍':'📚';
+    let msg = pct>=80?'Ajoyib natija!':pct>=60?'Yaxshi, davom eting!':'Ko\'proq o\'qing!';
+    html += `<div class="result-box show">
+      <h3>${emoji} Natija</h3>
+      <div class="result-score">${sc}/10</div>
+      <p>${pct}% — ${msg}</p>
+      <div class="nav-btns">
+        ${currentDay>1?`<button class="nav-btn" onclick="selectDay(${currentDay-1})">← Oldingi kun</button>`:''}
+        ${currentDay<30?`<button class="nav-btn primary" onclick="selectDay(${currentDay+1})">Keyingi kun →</button>`:''}
+        <button class="nav-btn" onclick="resetDay()">🔄 Qayta ishlash</button>
+      </div>
+    </div>`;
+  }
+
+  document.getElementById('testArea').innerHTML = html;
+
+  // Restore selections
+  if(!isChecked && answers[currentDay]){
+    Object.entries(answers[currentDay]).forEach(([qi,oi]) => {
+      const btns = document.querySelectorAll(`#qList .question-card:nth-child(${parseInt(qi)+1}) .option-btn`);
+      btns.forEach(b=>b.classList.remove('selected'));
+      if(btns[oi]) btns[oi].classList.add('selected');
+    });
+  }
+}
+
+function selectAnswer(qi, oi) {
+  if(!answers[currentDay]) answers[currentDay] = {};
+  answers[currentDay][qi] = oi;
+  const dayData = getDay(currentDay);
+  const cards = document.querySelectorAll('#qList .question-card');
+  const btns = cards[qi].querySelectorAll('.option-btn');
+  btns.forEach(b=>b.classList.remove('selected'));
+  btns[oi].classList.add('selected');
+}
+
+function checkAnswers() {
+  const dayData = getDay(currentDay);
+  const ans = answers[currentDay] || {};
+  let score = 0;
+  dayData.questions.forEach((q,qi) => { if(ans[qi]===q.ans) score++; });
+  scores[currentDay] = score;
+  checked[currentDay] = true;
+  renderTest();
+  renderDayGrid();
+}
+
+function selectDay(n) {
+  currentDay = n;
+  renderDayGrid();
+  renderTest();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function resetDay() {
+  if(answers[currentDay]) delete answers[currentDay];
+  if(scores[currentDay]!==undefined) delete scores[currentDay];
+  if(checked[currentDay]) delete checked[currentDay];
+  renderDayGrid();
+  renderTest();
+}
+
+// Init
+renderDayGrid();
+renderTest();
+</script>
+</body>
+</html>
